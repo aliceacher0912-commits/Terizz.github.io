@@ -11,127 +11,231 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 28px 16px;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 28px 16px 40px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #f8fafc;
-      background:
-        radial-gradient(circle at 20% 20%, #1e293b 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, #1e1b4b 0%, transparent 45%),
-        #090d16;
+      position: relative;
+      background-color: #060913;
+      background-image:
+        linear-gradient(180deg, rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.88)),
+        url("bg.jpg"),
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.25), transparent 42%);
+      background-size: cover, cover, 100% 100%, 100% 100%;
+      background-position: center, center, center, center;
+      background-attachment: fixed;
     }
     .card {
       width: 100%;
       max-width: 420px;
-      padding: 28px 22px;
-      border-radius: 22px;
+      padding: 32px 22px 26px;
+      border-radius: 26px;
       background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       text-align: center;
     }
-    .av {
-      width: 88px;
-      height: 88px;
+    .av-wrap {
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       margin: 0 auto 14px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      display: grid;
+      padding: 3px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .av-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0f172a;
+    }
+    .av-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       place-items: center;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 800;
       color: #fff;
-      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+      background: #1e293b;
     }
+    .av-wrap.is-fallback img { display: none; }
+    .av-wrap.is-fallback .av-fallback { display: grid; }
+
     h1 {
       margin: 0 0 6px;
-      font-size: 24px;
+      font-size: 26px;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      background: linear-gradient(to right, #fff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
     p.bio {
-      margin: 0 0 22px;
+      margin: 0 0 24px;
       font-size: 14px;
-      color: #94a3b8;
+      color: #cbd5e1;
     }
     .links {
       display: grid;
-      gap: 11px;
+      gap: 12px;
     }
     a.btn {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 14px;
       padding: 13px 16px;
-      border-radius: 14px;
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       color: #f8fafc;
       text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
     }
-    a.btn:hover {
-      background: rgba(51, 65, 85, 0.95);
-      border-color: rgba(129, 140, 248, 0.55);
-      transform: translateY(-1px);
+    a.btn:hover, a.btn:active {
+      transform: translateY(-2px);
+      background: rgba(51, 65, 85, 0.92);
+      border-color: rgba(148, 163, 184, 0.35);
     }
-    a.btn.fb { border-left: 4px solid #1877f2; }
-    a.btn.dc { border-left: 4px solid #5865f2; }
-    a.btn.yt { border-left: 4px solid #ff0000; }
-    a.btn.tt { border-left: 4px solid #22d3ee; }
+    .ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .fb .ico { background: rgba(24, 119, 242, 0.22); color: #60a5fa; }
+    .dc .ico { background: rgba(88, 101, 242, 0.22); color: #818cf8; }
+    .yt .ico { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+    .tt .ico { background: rgba(34, 211, 238, 0.2); color: #22d3ee; }
+    .txt { flex: 1; }
+    .txt strong { display: block; font-size: 15px; font-weight: 600; }
+    .txt span { display: block; font-size: 12px; color: #94a3b8; margin-top: 1px; }
+    .arr { color: #64748b; font-size: 18px; }
 
     .qr-box {
-      margin-top: 22px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-top: 24px;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: rgba(2, 6, 23, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
     }
     .qr-title {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: #cbd5e1;
       margin: 0 0 12px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
     }
     .qr-box img {
-      width: 210px;
+      width: 200px;
       max-width: 100%;
-      border-radius: 12px;
+      border-radius: 14px;
       background: #fff;
       padding: 8px;
       display: block;
-      margin: 0 auto 10px;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-    .bank-info {
-      font-size: 13px;
+    .bank-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin: 0 0 4px;
+    }
+    .bank-sub {
+      font-size: 12.5px;
       color: #94a3b8;
-      line-height: 1.55;
-      margin: 0;
+      margin: 0 0 12px;
     }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: rgba(99, 102, 241, 0.18);
+      color: #c7d2fe;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="av">T</div>
+    <div class="av-wrap" id="avWrap">
+      <img src="avatar.jpg" alt="Avatar Terizz" onerror="document.getElementById('avWrap').classList.add('is-fallback')">
+      <span class="av-fallback">T</span>
+    </div>
     <h1>Terizz</h1>
     <p class="bio">Kết nối &amp; Ủng hộ mình tại đây</p>
 
     <nav class="links">
-      <a class="btn fb" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn dc" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener">Discord</a>
-      <a class="btn yt" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener">YouTube</a>
-      <a class="btn tt" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn fb" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </div>
+        <div class="txt"><strong>Facebook</strong><span>Trang cá nhân</span></div>
+        <span class="arr">›</span>
+      </a>
+
+      <a class="btn dc" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
+        </div>
+        <div class="txt"><strong>Discord</strong><span>Tham gia máy chủ</span></div>
+        <span class="arr">›</span>
+      </a>
+
+      <a class="btn yt" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+        </div>
+        <div class="txt"><strong>YouTube</strong><span>@MinhTriLe-ql7xg</span></div>
+        <span class="arr">›</span>
+      </a>
+
+      <a class="btn tt" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener">
+        <div class="ico">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+        </div>
+        <div class="txt"><strong>TikTok</strong><span>@terizz1601_l</span></div>
+        <span class="arr">›</span>
+      </a>
     </nav>
 
     <section class="qr-box">
       <p class="qr-title">Ủng hộ / QR Ngân hàng</p>
       <img src="qr.jpg" alt="QR Vietcombank LE MINH TRI">
-      <p class="bank-info">
-        Vietcombank · <strong>9862605844</strong><br>
-        LE MINH TRI · PGD KCN AMATA
-      </p>
+      <p class="bank-name">Vietcombank · 9862605844</p>
+      <p class="bank-sub">TERIZZ</p>
+      <button class="copy-btn" onclick="copySTK(this)">Sao chép số tài khoản</button>
     </section>
   </main>
+
+  <script>
+    function copySTK(btn) {
+      navigator.clipboard.writeText('9862605844').then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Đã sao chép STK!';
+        setTimeout(() => { btn.textContent = old; }, 1800);
+      });
+    }
+  </script>
 </body>
 </html>
