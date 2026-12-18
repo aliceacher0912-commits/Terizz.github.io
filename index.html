@@ -137,6 +137,7 @@
       color: #f8fafc;
       text-decoration: none;
       text-align: left;
+      -webkit-tap-highlight-color: transparent;
       opacity: 0;
       animation: itemUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
@@ -151,6 +152,20 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
+    a.btn.is-bouncing {
+      animation: btnBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      background: rgba(71, 85, 105, 0.96);
+      border-color: rgba(165, 180, 252, 0.75);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.28);
+    }
+
+    @keyframes btnBounce {
+      0%   { transform: scale(1); }
+      35%  { transform: scale(0.94); }
+      72%  { transform: scale(1.045) translateY(-2px); }
+      100% { transform: scale(1) translateY(-1px); }
+    }
+
     a.btn::after {
       content: "";
       position: absolute;
@@ -158,23 +173,23 @@
       left: -120%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
       transform: skewX(-20deg);
       transition: left 0.55s ease;
       pointer-events: none;
     }
     a.btn:hover::after,
-    a.btn:active::after {
+    a.btn.is-bouncing::after {
       left: 140%;
     }
-    a.btn:hover,
-    a.btn:active {
+    a.btn:hover {
       transform: translateY(-2px);
       background: rgba(51, 65, 85, 0.92);
       border-color: rgba(148, 163, 184, 0.35);
     }
-    a.btn:hover .arr {
-      transform: translateX(3px);
+    a.btn:hover .arr,
+    a.btn.is-bouncing .arr {
+      transform: translateX(4px);
       color: #e2e8f0;
     }
     .ico {
@@ -253,13 +268,16 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .copy-btn:hover {
       background: rgba(99, 102, 241, 0.28);
       border-color: rgba(165, 180, 252, 0.7);
     }
-    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn.is-bouncing {
+      animation: btnBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
     .copy-btn.copied {
       background: rgba(34, 197, 94, 0.22);
       border-color: rgba(74, 222, 128, 0.65);
@@ -328,8 +346,34 @@
   </main>
 
   <script>
+    function triggerBounce(el) {
+      el.classList.remove('is-bouncing');
+      void el.offsetWidth;
+      el.classList.add('is-bouncing');
+    }
+
+    document.querySelectorAll('a.btn').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        const href = link.getAttribute('href');
+        const target = link.getAttribute('target');
+        if (!href) return;
+        e.preventDefault();
+        triggerBounce(link);
+        setTimeout(() => {
+          if (target === '_blank') {
+            window.open(href, '_blank', 'noopener');
+          } else {
+            window.location.href = href;
+          }
+        }, 170);
+      });
+    });
+
     function copySTK(btn) {
-      navigator.clipboard.writeText('9862605844').then(() => {
+      triggerBounce(btn);
+      const text = '9862605844';
+      const done = () => {
         const old = btn.textContent;
         btn.textContent = 'Đã sao chép STK!';
         btn.classList.add('copied');
@@ -337,7 +381,24 @@
           btn.textContent = old;
           btn.classList.remove('copied');
         }, 1800);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
     }
   </script>
 </body>
