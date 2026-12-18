@@ -15,16 +15,24 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: #f8fafc;
       position: relative;
+      overflow-x: hidden;
       background-color: #060913;
       background-image:
         linear-gradient(180deg, rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.88)),
         url("bg.jpg"),
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.25), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.25), transparent 42%);
-      background-size: cover, cover, 100% 100%, 100% 100%;
-      background-position: center, center, center, center;
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.28), transparent 44%);
+      background-size: cover, cover, 140% 140%, 140% 140%;
+      background-position: center, center, 15% 15%, 85% 80%;
       background-attachment: fixed;
+      animation: bgDrift 18s ease-in-out infinite alternate;
     }
+
+    @keyframes bgDrift {
+      0%   { background-position: center, center, 10% 15%, 90% 85%; }
+      100% { background-position: center, center, 25% 30%, 75% 70%; }
+    }
+
     .card {
       width: 100%;
       max-width: 420px;
@@ -36,31 +44,59 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       text-align: center;
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .av-wrap {
       width: 96px;
       height: 96px;
       border-radius: 50%;
       margin: 0 auto 14px;
       padding: 3px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      background: transparent;
       box-shadow: 0 0 28px rgba(99, 102, 241, 0.45);
       position: relative;
       overflow: hidden;
+      display: grid;
+      place-items: center;
     }
-    .av-wrap img {
+    .av-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -45%;
+      background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #ec4899, #22d3ee, #3b82f6);
+      animation: ringSpin 6s linear infinite;
+      z-index: 0;
+    }
+    @keyframes ringSpin {
+      to { transform: rotate(360deg); }
+    }
+    .av-wrap img,
+    .av-fallback {
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       border-radius: 50%;
+    }
+    .av-wrap img {
       object-fit: cover;
       display: block;
       background: #0f172a;
     }
     .av-fallback {
       display: none;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
       place-items: center;
       font-size: 36px;
       font-weight: 800;
@@ -89,6 +125,8 @@
       gap: 12px;
     }
     a.btn {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       gap: 14px;
@@ -99,12 +137,45 @@
       color: #f8fafc;
       text-decoration: none;
       text-align: left;
-      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+      opacity: 0;
+      animation: itemUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
     }
-    a.btn:hover, a.btn:active {
+    .links a.btn:nth-child(1) { animation-delay: 0.12s; }
+    .links a.btn:nth-child(2) { animation-delay: 0.19s; }
+    .links a.btn:nth-child(3) { animation-delay: 0.26s; }
+    .links a.btn:nth-child(4) { animation-delay: 0.33s; }
+
+    @keyframes itemUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    a.btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    a.btn:hover::after,
+    a.btn:active::after {
+      left: 140%;
+    }
+    a.btn:hover,
+    a.btn:active {
       transform: translateY(-2px);
       background: rgba(51, 65, 85, 0.92);
       border-color: rgba(148, 163, 184, 0.35);
+    }
+    a.btn:hover .arr {
+      transform: translateX(3px);
+      color: #e2e8f0;
     }
     .ico {
       width: 38px;
@@ -122,7 +193,11 @@
     .txt { flex: 1; }
     .txt strong { display: block; font-size: 15px; font-weight: 600; }
     .txt span { display: block; font-size: 12px; color: #94a3b8; margin-top: 1px; }
-    .arr { color: #64748b; font-size: 18px; }
+    .arr {
+      color: #64748b;
+      font-size: 18px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
 
     .qr-box {
       margin-top: 24px;
@@ -130,6 +205,8 @@
       border-radius: 20px;
       background: rgba(2, 6, 23, 0.62);
       border: 1px solid rgba(255, 255, 255, 0.09);
+      opacity: 0;
+      animation: itemUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
     }
     .qr-title {
       font-size: 12px;
@@ -148,6 +225,10 @@
       display: block;
       margin: 0 auto 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+    .qr-box img:hover {
+      transform: scale(1.03);
     }
     .bank-name {
       font-size: 14px;
@@ -172,8 +253,26 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn:hover {
+      background: rgba(99, 102, 241, 0.28);
+      border-color: rgba(165, 180, 252, 0.7);
+    }
+    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn.copied {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: rgba(74, 222, 128, 0.65);
+      color: #bbf7d0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .card, a.btn, .qr-box { opacity: 1; }
+    }
   </style>
 </head>
 <body>
@@ -221,7 +320,7 @@
 
     <section class="qr-box">
       <p class="qr-title">Ủng hộ / QR Ngân hàng</p>
-      <img src="qr.jpg" alt="QR Vietcombank LE MINH TRI">
+      <img src="qr.jpg" alt="QR Vietcombank TERIZZ">
       <p class="bank-name">Vietcombank · 9862605844</p>
       <p class="bank-sub">TERIZZ</p>
       <button class="copy-btn" onclick="copySTK(this)">Sao chép số tài khoản</button>
@@ -233,7 +332,11 @@
       navigator.clipboard.writeText('9862605844').then(() => {
         const old = btn.textContent;
         btn.textContent = 'Đã sao chép STK!';
-        setTimeout(() => { btn.textContent = old; }, 1800);
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
       });
     }
   </script>
