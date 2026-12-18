@@ -1,27 +1,134 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terizz</title>
-<style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f1115;color:#f3f4f6;font-family:system-ui,sans-serif;padding:24px}
-.box{width:100%;max-width:420px;text-align:center}
-.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:#1f2430;display:grid;place-items:center;font-size:32px;font-weight:700}
-h1{margin:0 0 6px;font-size:24px}
-p{margin:0 0 20px;color:#9ca3af}
-a{display:block;margin:10px 0;padding:14px;border-radius:12px;background:#171a21;color:#fff;text-decoration:none;border:1px solid #272c38;font-weight:600}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Terizz</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 20% 20%, #1e293b 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #1e1b4b 0%, transparent 45%),
+        #090d16;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+    .av {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+    p.bio {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+    .links {
+      display: grid;
+      gap: 11px;
+    }
+    a.btn {
+      display: block;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    a.btn:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(129, 140, 248, 0.55);
+      transform: translateY(-1px);
+    }
+    a.btn.fb { border-left: 4px solid #1877f2; }
+    a.btn.dc { border-left: 4px solid #5865f2; }
+    a.btn.yt { border-left: 4px solid #ff0000; }
+    a.btn.tt { border-left: 4px solid #22d3ee; }
+
+    .qr-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .qr-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .qr-box img {
+      width: 190px;
+      max-width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .bank-info {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin: 0;
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-<div class="av">T</div>
-<h1>Terizz</h1>
-<p>Addon - Texturepack - Link</p>
-<a href="https://example.com/1">Addon</a>
-<a href="https://example.com/2">Texturepack</a>
-<a href="https://youtube.com">YouTube</a>
-<a href="https://tiktok.com">TikTok</a>
-</div>
+  <main class="card">
+    <div class="av">T</div>
+    <h1>Terizz</h1>
+    <p class="bio">Kết nối &amp; Ủng hộ mình tại đây</p>
+
+    <nav class="links">
+      <a class="btn fb" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn dc" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener">Discord</a>
+      <a class="btn yt" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn tt" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+
+    <section class="qr-box">
+      <p class="qr-title">Ủng hộ / QR Ngân hàng</p>
+      <img src="qr.jpg" alt="QR Ngân hàng">
+      <p class="bank-info">Ngân hàng: Tên ngân hàng<br>STK: 0123456789 · Tên chủ tài khoản</p>
+    </section>
+  </main>
 </body>
 </html>
