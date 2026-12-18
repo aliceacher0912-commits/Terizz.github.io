@@ -9,369 +9,266 @@
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 28px 16px 40px;
+      padding: 34px 18px 48px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #f8fafc;
-      position: relative;
-      overflow-x: hidden;
-      background-color: #060913;
+      color: #ffffff;
+      background-color: #071329;
       background-image:
-        linear-gradient(180deg, rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.88)),
+        linear-gradient(180deg, rgba(7, 19, 41, 0.45) 0%, rgba(12, 34, 72, 0.35) 55%, rgba(10, 16, 28, 0.82) 100%),
         url("bg.jpg"),
-        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.28), transparent 42%),
-        radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.28), transparent 44%);
-      background-size: cover, cover, 140% 140%, 140% 140%;
-      background-position: center, center, 15% 15%, 85% 80%;
+        radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.55), transparent 55%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.35), transparent 45%);
+      background-size: cover;
+      background-position: center;
       background-attachment: fixed;
-      animation: bgDrift 18s ease-in-out infinite alternate;
+      display: flex;
+      justify-content: center;
     }
 
-    @keyframes bgDrift {
-      0%   { background-position: center, center, 10% 15%, 90% 85%; }
-      100% { background-position: center, center, 25% 30%, 75% 70%; }
-    }
-
-    .card {
+    .wrap {
       width: 100%;
-      max-width: 420px;
-      padding: 32px 22px 26px;
-      border-radius: 26px;
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      max-width: 410px;
       text-align: center;
-      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
 
     .av-wrap {
-      width: 96px;
-      height: 96px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
-      margin: 0 auto 14px;
-      padding: 3px;
-      background: transparent;
-      box-shadow: 0 0 28px rgba(99, 102, 241, 0.45);
-      position: relative;
+      margin: 0 auto 16px;
+      padding: 4px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb, #38bdf8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-    .av-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -45%;
-      background: conic-gradient(from 0deg, #3b82f6, #8b5cf6, #ec4899, #22d3ee, #3b82f6);
-      animation: ringSpin 6s linear infinite;
-      z-index: 0;
-    }
-    @keyframes ringSpin {
-      to { transform: rotate(360deg); }
     }
     .av-wrap img,
     .av-fallback {
-      position: relative;
-      z-index: 1;
       width: 100%;
       height: 100%;
       border-radius: 50%;
+      display: block;
     }
     .av-wrap img {
       object-fit: cover;
-      display: block;
       background: #0f172a;
     }
     .av-fallback {
       display: none;
       place-items: center;
-      font-size: 36px;
+      font-size: 42px;
       font-weight: 800;
       color: #fff;
-      background: #1e293b;
+      background: #1d4ed8;
     }
     .av-wrap.is-fallback img { display: none; }
     .av-wrap.is-fallback .av-fallback { display: grid; }
 
     h1 {
       margin: 0 0 6px;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      background: linear-gradient(to right, #fff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.01em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
-    p.bio {
-      margin: 0 0 24px;
-      font-size: 14px;
-      color: #cbd5e1;
+    .sub {
+      margin: 0 0 22px;
+      font-size: 14.5px;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.45;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
     }
+
     .links {
       display: grid;
       gap: 12px;
     }
-    a.btn {
-      position: relative;
-      overflow: hidden;
+    a.pill {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 13px 16px;
-      border-radius: 16px;
-      background: rgba(30, 41, 59, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #f8fafc;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 10px;
       text-decoration: none;
-      text-align: left;
+      font-size: 15.5px;
+      font-weight: 700;
       -webkit-tap-highlight-color: transparent;
-      opacity: 0;
-      animation: itemUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .links a.btn:nth-child(1) { animation-delay: 0.12s; }
-    .links a.btn:nth-child(2) { animation-delay: 0.19s; }
-    .links a.btn:nth-child(3) { animation-delay: 0.26s; }
-    .links a.btn:nth-child(4) { animation-delay: 0.33s; }
-
-    @keyframes itemUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
+    a.pill.solid {
+      background: #ffffff;
+      color: #1d63b8;
+      border: 2px solid #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
-
-    a.btn.is-bouncing {
-      animation: btnBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      background: rgba(71, 85, 105, 0.96);
-      border-color: rgba(165, 180, 252, 0.75);
-      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.28);
+    a.pill.ghost {
+      background: rgba(15, 23, 42, 0.36);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
-
-    @keyframes btnBounce {
+    a.pill:hover {
+      transform: translateY(-2px);
+    }
+    a.pill.is-bouncing {
+      animation: pillBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes pillBounce {
       0%   { transform: scale(1); }
       35%  { transform: scale(0.94); }
       72%  { transform: scale(1.045) translateY(-2px); }
-      100% { transform: scale(1) translateY(-1px); }
+      100% { transform: scale(1); }
     }
 
-    a.btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.55s ease;
-      pointer-events: none;
+    .contact-label {
+      margin: 26px 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
     }
-    a.btn:hover::after,
-    a.btn.is-bouncing::after {
-      left: 140%;
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
     }
-    a.btn:hover {
-      transform: translateY(-2px);
-      background: rgba(51, 65, 85, 0.92);
-      border-color: rgba(148, 163, 184, 0.35);
-    }
-    a.btn:hover .arr,
-    a.btn.is-bouncing .arr {
-      transform: translateX(4px);
-      color: #e2e8f0;
-    }
-    .ico {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+    .socials a {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       color: #fff;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease;
     }
-    .fb .ico { background: rgba(24, 119, 242, 0.22); color: #60a5fa; }
-    .dc .ico { background: rgba(88, 101, 242, 0.22); color: #818cf8; }
-    .yt .ico { background: rgba(239, 68, 68, 0.22); color: #f87171; }
-    .tt .ico { background: rgba(34, 211, 238, 0.2); color: #22d3ee; }
-    .txt { flex: 1; }
-    .txt strong { display: block; font-size: 15px; font-weight: 600; }
-    .txt span { display: block; font-size: 12px; color: #94a3b8; margin-top: 1px; }
-    .arr {
-      color: #64748b;
-      font-size: 18px;
-      transition: transform 0.2s ease, color 0.2s ease;
-    }
+    .socials a:hover { transform: translateY(-3px) scale(1.06); }
+    .s-fb { background: #1877f2; }
+    .s-dc { background: #5865f2; }
+    .s-yt { background: #dc2626; }
+    .s-tt { background: #0f172a; border: 1.5px solid rgba(255,255,255,0.35); }
 
-    .qr-box {
-      margin-top: 24px;
+    .qr-card {
       padding: 18px 16px;
-      border-radius: 20px;
-      background: rgba(2, 6, 23, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      opacity: 0;
-      animation: itemUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+      border-radius: 16px;
+      background: rgba(7, 19, 41, 0.68);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .qr-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: #cbd5e1;
       margin: 0 0 12px;
-      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 800;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
     }
-    .qr-box img {
-      width: 200px;
+    .qr-card img {
+      width: 196px;
       max-width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #fff;
       padding: 8px;
       display: block;
       margin: 0 auto 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s ease;
     }
-    .qr-box img:hover {
-      transform: scale(1.03);
-    }
-    .bank-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: #e2e8f0;
+    .bank-main {
       margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 800;
     }
     .bank-sub {
-      font-size: 12.5px;
-      color: #94a3b8;
       margin: 0 0 12px;
+      font-size: 12.5px;
+      color: #cbd5e1;
     }
     .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      background: rgba(99, 102, 241, 0.18);
-      color: #c7d2fe;
+      border: 1.5px solid #ffffff;
+      background: #ffffff;
+      color: #1d63b8;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .copy-btn:hover {
-      background: rgba(99, 102, 241, 0.28);
-      border-color: rgba(165, 180, 252, 0.7);
-    }
-    .copy-btn.is-bouncing {
-      animation: btnBounce 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
     .copy-btn.copied {
-      background: rgba(34, 197, 94, 0.22);
-      border-color: rgba(74, 222, 128, 0.65);
-      color: #bbf7d0;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-      .card, a.btn, .qr-box { opacity: 1; }
+      background: #16a34a;
+      border-color: #4ade80;
+      color: #fff;
     }
   </style>
 </head>
 <body>
-  <main class="card">
+  <div class="wrap">
     <div class="av-wrap" id="avWrap">
       <img src="avatar.jpg" alt="Avatar Terizz" onerror="document.getElementById('avWrap').classList.add('is-fallback')">
       <span class="av-fallback">T</span>
     </div>
+
     <h1>Terizz</h1>
-    <p class="bio">Kết nối &amp; Ủng hộ mình tại đây</p>
+    <p class="sub">Kết nối mạng xã hội &amp; Ủng hộ mình tại đây</p>
 
     <nav class="links">
-      <a class="btn fb" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener">
-        <div class="ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-        </div>
-        <div class="txt"><strong>Facebook</strong><span>Trang cá nhân</span></div>
-        <span class="arr">›</span>
-      </a>
-
-      <a class="btn dc" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener">
-        <div class="ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
-        </div>
-        <div class="txt"><strong>Discord</strong><span>Tham gia máy chủ</span></div>
-        <span class="arr">›</span>
-      </a>
-
-      <a class="btn yt" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener">
-        <div class="ico">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
-        </div>
-        <div class="txt"><strong>YouTube</strong><span>@MinhTriLe-ql7xg</span></div>
-        <span class="arr">›</span>
-      </a>
-
-      <a class="btn tt" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener">
-        <div class="ico">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
-        </div>
-        <div class="txt"><strong>TikTok</strong><span>@terizz1601_l</span></div>
-        <span class="arr">›</span>
-      </a>
+      <a class="pill solid" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener">Facebook</a>
+      <a class="pill ghost" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener">Discord</a>
+      <a class="pill solid" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener">YouTube</a>
+      <a class="pill ghost" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener">TikTok</a>
     </nav>
 
-    <section class="qr-box">
+    <p class="contact-label">Liên hệ với mình!</p>
+    <div class="socials">
+      <a class="s-fb" href="https://www.facebook.com/share/1FeSojLbDy/" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+      </a>
+      <a class="s-dc" href="https://discord.gg/wPXNMnevc" target="_blank" rel="noopener" aria-label="Discord">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>
+      </a>
+      <a class="s-yt" href="https://www.youtube.com/@MinhTriLe-ql7xg" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42a2.5 2.5 0 0 0-1.76 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
+      </a>
+      <a class="s-tt" href="https://www.tiktok.com/@terizz1601_l" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.73a8.19 8.19 0 0 0 4.76 1.52v-3.4a4.85 4.85 0 0 1-1-.16z"/></svg>
+      </a>
+    </div>
+
+    <section class="qr-card">
       <p class="qr-title">Ủng hộ / QR Ngân hàng</p>
       <img src="qr.jpg" alt="QR Vietcombank TERIZZ">
-      <p class="bank-name">Vietcombank · 9862605844</p>
+      <p class="bank-main">Vietcombank · 9862605844</p>
       <p class="bank-sub">TERIZZ</p>
       <button class="copy-btn" onclick="copySTK(this)">Sao chép số tài khoản</button>
     </section>
-  </main>
+  </div>
 
   <script>
-    function triggerBounce(el) {
-      el.classList.remove('is-bouncing');
-      void el.offsetWidth;
-      el.classList.add('is-bouncing');
-    }
-
-    document.querySelectorAll('a.btn').forEach((link) => {
+    document.querySelectorAll('a.pill').forEach((link) => {
       link.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         const href = link.getAttribute('href');
-        const target = link.getAttribute('target');
         if (!href) return;
         e.preventDefault();
-        triggerBounce(link);
+        link.classList.remove('is-bouncing');
+        void link.offsetWidth;
+        link.classList.add('is-bouncing');
         setTimeout(() => {
-          if (target === '_blank') {
-            window.open(href, '_blank', 'noopener');
-          } else {
-            window.location.href = href;
-          }
-        }, 170);
+          window.open(href, '_blank', 'noopener');
+        }, 160);
       });
     });
 
     function copySTK(btn) {
-      triggerBounce(btn);
       const text = '9862605844';
       const done = () => {
         const old = btn.textContent;
