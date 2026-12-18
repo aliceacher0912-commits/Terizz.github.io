@@ -3,7 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Terizz</title>
+  <title>Terizz — Liên kết &amp; Ủng hộ</title>
+  <meta name="description" content="Trang liên kết cá nhân của Terizz: Facebook, Discord, YouTube, TikTok và QR Vietcombank ủng hộ.">
+  <meta name="theme-color" content="#060913">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Terizz — Liên kết &amp; Ủng hộ">
+  <meta property="og:description" content="Kết nối với Terizz qua Facebook, Discord, YouTube, TikTok hoặc quét QR Vietcombank.">
+  <meta property="og:url" content="https://aliceacher0912-commits.github.io/Terizz.github.io/">
+  <meta property="og:image" content="https://aliceacher0912-commits.github.io/Terizz.github.io/avatar.jpg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Terizz — Liên kết &amp; Ủng hộ">
+  <meta name="twitter:description" content="Kết nối với Terizz qua Facebook, Discord, YouTube, TikTok hoặc quét QR Vietcombank.">
+  <meta name="twitter:image" content="https://aliceacher0912-commits.github.io/Terizz.github.io/avatar.jpg">
+
   <style>
     * { box-sizing: border-box; }
     body {
@@ -48,14 +62,8 @@
     }
 
     @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .av-wrap {
@@ -216,18 +224,25 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
-    .qr-box img {
+    .qr-trigger {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: block;
+      margin: 0 auto 12px;
+      cursor: zoom-in;
+    }
+    .qr-trigger img {
       width: 200px;
       max-width: 100%;
       border-radius: 14px;
       background: #fff;
       padding: 8px;
       display: block;
-      margin: 0 auto 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.25s ease;
     }
-    .qr-box img:hover {
+    .qr-trigger:hover img {
       transform: scale(1.03);
     }
     .bank-name {
@@ -239,31 +254,79 @@
     .bank-sub {
       font-size: 12.5px;
       color: #94a3b8;
-      margin: 0 0 12px;
+      margin: 0 0 14px;
     }
-    .copy-btn {
+    .qr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 999px;
       border: 1px solid rgba(99, 102, 241, 0.45);
       background: rgba(99, 102, 241, 0.18);
       color: #c7d2fe;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .copy-btn:hover {
+    .pill-btn.secondary {
+      border-color: rgba(148, 163, 184, 0.32);
+      background: rgba(30, 41, 59, 0.72);
+      color: #e2e8f0;
+    }
+    .pill-btn:hover {
       background: rgba(99, 102, 241, 0.28);
       border-color: rgba(165, 180, 252, 0.7);
     }
-    .copy-btn:active { transform: scale(0.95); }
-    .copy-btn.copied {
+    .pill-btn.secondary:hover {
+      background: rgba(51, 65, 85, 0.9);
+    }
+    .pill-btn:active { transform: scale(0.95); }
+    .pill-btn.copied {
       background: rgba(34, 197, 94, 0.22);
       border-color: rgba(74, 222, 128, 0.65);
       color: #bbf7d0;
+    }
+
+    dialog.qr-modal {
+      width: min(92vw, 380px);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+    dialog.qr-modal::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+    }
+    dialog.qr-modal img {
+      width: 100%;
+      border-radius: 14px;
+      background: #fff;
+      padding: 10px;
+      display: block;
+      margin: 0 0 12px;
+    }
+    .modal-close {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.9);
+      color: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -320,24 +383,65 @@
 
     <section class="qr-box">
       <p class="qr-title">Ủng hộ / QR Ngân hàng</p>
-      <img src="qr.jpg" alt="QR Vietcombank TERIZZ">
+      <button type="button" class="qr-trigger" onclick="openQrModal()" aria-label="Phóng to mã QR Vietcombank">
+        <img src="qr.jpg" alt="QR Vietcombank TERIZZ">
+      </button>
       <p class="bank-name">Vietcombank · 9862605844</p>
       <p class="bank-sub">TERIZZ</p>
-      <button class="copy-btn" onclick="copySTK(this)">Sao chép số tài khoản</button>
+      <div class="qr-actions">
+        <button type="button" class="pill-btn" onclick="copySTK(this)">Sao chép STK</button>
+        <button type="button" class="pill-btn secondary" onclick="openQrModal()">Phóng to QR</button>
+        <a class="pill-btn secondary" href="qr.jpg" download="qr-vietcombank-terizz.jpg">Tải QR</a>
+      </div>
     </section>
   </main>
 
+  <dialog class="qr-modal" id="qrModal" onclick="if(event.target===this)this.close()">
+    <img src="qr.jpg" alt="QR Vietcombank TERIZZ phóng to">
+    <p class="bank-name">Vietcombank · 9862605844</p>
+    <p class="bank-sub">TERIZZ</p>
+    <button type="button" class="modal-close" onclick="document.getElementById('qrModal').close()">Đóng</button>
+  </dialog>
+
   <script>
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (typeof modal.showModal === 'function') {
+        modal.showModal();
+      } else {
+        window.open('qr.jpg', '_blank', 'noopener');
+      }
+    }
+
     function copySTK(btn) {
-      navigator.clipboard.writeText('9862605844').then(() => {
+      const stk = '9862605844';
+      const done = () => {
         const old = btn.textContent;
-        btn.textContent = 'Đã sao chép STK!';
+        btn.textContent = 'Đã sao chép!';
         btn.classList.add('copied');
         setTimeout(() => {
           btn.textContent = old;
           btn.classList.remove('copied');
         }, 1800);
-      });
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(stk).then(done).catch(() => fallbackCopy(stk, done));
+      } else {
+        fallbackCopy(stk, done);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      done();
     }
   </script>
 </body>
